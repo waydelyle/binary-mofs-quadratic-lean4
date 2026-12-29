@@ -1,0 +1,10 @@
+lean/.lake/
+.lake/
+*.olean
+*.ilean
+*.c
+*.o
+verify_mofs
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,22 @@
+{
+  "title": "Infinite Quadratic Families and Uniform Lower Bounds for Binary Mutually Orthogonal Frequency Squares of Order 2 Modulo 4 (Lean 4 Formalization and Verified Witnesses)",
+  "upload_type": "software",
+  "description": "Formal Lean 4.36.0 + Mathlib proof and independently verified witness suite establishing F(2q; q, q) >= q^2 for all prime powers q = 1 (mod 4) via base-field quartic reflection (building on the classical Xia-Liu 4-SDS framework), an unconditional elementary zero-PNT bound F(2r; r, r) >= max(r, floor(r^2 / (25 + 10 floor(log2 r)))) for all odd r >= 1, uniform constant floors F(n) >= 841 (n >= 82) and F(n) >= 961 (n >= 90), strict inclusion maximality of q^2-translation families, deterministic 3-prime reduction for liminf F(n)/n^2 >= 1/16, and 15 verified direct witnesses for q = 3..41 (including 9 new direct world records q = 17..41 up to F(82; 41, 41) >= 1,681; 3,895,752 verified pairs).",
+  "creators": [
+    {
+      "name": "Lyle, Wayde",
+      "affiliation": "Independent (Isle of Man)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "mutually orthogonal frequency squares",
+    "MOFS",
+    "binary frequency squares",
+    "supplementary difference sets",
+    "Hadamard matrices",
+    "Lean 4",
+    "Mathlib",
+    "combinatorial designs"
+  ]
+}
