@@ -13,14 +13,14 @@ Building on the classical $4\text{-}\{q^2; q(q-1)/2; q(q-2)\}$ supplementary dif
 3. **Uniform Quadratic Asymptotic Lower Bound (Theorem 5.1):**
    $$\liminf_{\substack{n \to \infty \\ n \equiv 2 \pmod 4}} \frac{F(n; n/2, n/2)}{n^2} \ge \frac{1}{16}.$$
    *Formalization scope:* Lean 4 (`MOFS.mofs_three_primes_quadratic_padding`) formally proves the exact deterministic 3-prime padding reduction with zero custom axioms; the Prime Number Theorem and Matomaki-Maynard-Shao (*Proc. LMS* 2017) remain on paper.
-4. **Uniform Constant Floors (Theorem 6.1, formalized in Lean 4):** Extending the Hadamard checkerboard border-padding framework of Britz, Cavenagh, Mammoliti, and Wanless (2020, Theorem 23 / Corollary 24):
-   - $F(n; n/2, n/2) \ge 841$ for all $n \equiv 2 \pmod 4$, $n \ge 82$ (theorem-only);
+4. **Uniform Constant Floors (Theorem 6.1, formalized in Lean 4):** Extending the Hadamard checkerboard border-padding framework of Britz, Cavenagh, Mammoliti, and Wanless (2020, Theorems 23 and 25, Corollary 24):
+   - $F(n; n/2, n/2) \ge 841$ for all $n \equiv 2 \pmod 4$, $n \ge 82$ (theorem-only; manuscript Frobenius window $[1872, 2728]$, while Lean 4 `MOFS.pad_841` reuses the shared $[1936, 2896]$ window via `Pad.lower`);
    - $F(n; n/2, n/2) \ge 961$ for all $n \equiv 2 \pmod 4$, $n \ge 90$ (using the kernel-verified $q = 31$ seed).
-5. **Strict Inclusion Maximality (Theorem 7.1, formalized in Lean 4):** Applying the odd-relation inclusion-maximality theory of Britz et al. (2020, `arXiv:1912.08972`, Theorem 4) and Jedwab and Popatia (2020, `arXiv:2003.03920`, Theorem 13), every regular $q^2$-translation family of binary MOFS$(2q; q, q)$ is strictly inclusion-maximal.
+5. **Strict Inclusion Maximality (Theorem 7.1, formalized in Lean 4):** Direct specialization, integer-Bessel alternative proof, and Lean 4 formalization of Britz et al. (2020, `arXiv:1912.08972`, Theorem 4) and Jedwab and Popatia (2020, *JCMCC* 116, Theorem 13; `arXiv:2003.03920`), confirming that every regular $q^2$-translation family of binary MOFS$(2q; q, q)$ is strictly inclusion-maximal.
 6. **9 New Direct World-Record Witnesses ($q = 17..41$) in a 15-Order Verified Suite (`3,895,752` Total Pairs):**
    - Extends our earlier public disclosure [`waydelyle/binary-mofs-order-2mod4-169`](https://github.com/waydelyle/binary-mofs-order-2mod4-169) (`v1.0.0`, DOI `10.5281/zenodo.25771098`, published 2026-12-29 22:13 UTC), which first disclosed the $\mathbb{F}_q^2$ translation method and the $q \in \{5, 7, 9, 11, 13\}$ witnesses ($k = 25, 49, 81, 121, 169$).
-   - Adds **9 genuinely new direct world records** for $q \in \{17, 19, 23, 25, 27, 29, 31, 37, 41\}$, led by **$F(82; 41, 41) \ge 1{,}681$** (`1,412,040` verified unordered pairs; $9.95\times$ the `v1.0.0` direct maximum and $42.0\times$ Rahim and Cavenagh's $p - 1$).
-   - Includes $q = 3$ ($n = 6, k = 9$) strictly as a small illustrative companion witness (not a record, since $F(6) = 17 > 9$ by Britz et al., 2020 and Bodkin and Wanless, 2023, Theorem 6.2).
+   - Adds **9 genuinely new direct world records** for $q \in \{17, 19, 23, 25, 27, 29, 31, 37, 41\}$, led by **$F(82; 41, 41) \ge 1{,}681$** (`1,412,040` verified unordered pairs; $9.95\times$ the `v1.0.0` direct maximum and $42.0\times$ the prior peer-reviewed record $40$), while $q = 27$ ($n = 54, k = 729$) reaches **$42.9\times$** the prior peer-reviewed record $17$ for composite prime powers (prior peer-reviewed record: $\max(17, p-1)$ for odd primes $p$ and $17$ for composite prime powers via Britz et al., 2020, Theorem 25 and Rahim and Cavenagh, 2023).
+   - Includes $q = 3$ ($n = 6, k = 9$) strictly as a small illustrative companion witness (not a record, since $F(6) = 17 > 9$ by Britz et al., 2020 and Bodkin and Wanless, 2024, Theorem 6.2).
 
 ## Lean 4 Formalization Scope
 

@@ -551,7 +551,7 @@ def build_fig1_svg() -> tuple[str, int, int]:
     legend_items = [
         ("circle_fill", "#1D4ED8", "Verified q = 1 (mod 4) direct (k = q^2)"),
         ("diamond_fill", "#0D9488", "Verified q = 3 (mod 4) cert (k = q^2)"),
-        ("circle_open", "#1D4ED8", "Thm 3.1: all prime powers q = 1 (mod 4)"),
+        ("circle_open", "#1D4ED8", "Theorem 3.1: prime powers q = 1 (mod 4)"),
         ("line", "#7C3AED", "Explicit floor: k >= 961 (n >= 90)"),
         ("line", "#059669", "Zero-PNT: max(r, r^2/(25+10 log2 r))"),
         ("line", "#DC2626", "Uniform asymptotic: liminf >= 1/16"),
@@ -598,7 +598,7 @@ def build_fig1_svg() -> tuple[str, int, int]:
     # PANEL B (Right): Growth Factors across all 15 Verified Direct Orders
     # =========================================================================
     bx0, by0, bx1, by1 = 995.0, 92.0, 1555.0, 645.0
-    ymax_b = 46.0
+    ymax_b = 48.0
 
     def px_b(i_ord: int) -> float:
         return bx0 + (i_ord + 0.65) / (len(ALL_15_ORDERS) + 0.3) * (bx1 - bx0)
@@ -609,7 +609,7 @@ def build_fig1_svg() -> tuple[str, int, int]:
     add(
         f'<text x="{(bx0+bx1)/2:.1f}" y="72" text-anchor="middle" '
         'font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1F2937">'
-        "B. Growth Factor Over Prior Bounds (15 Verified Orders)"
+        "B. Growth vs Prior Peer-Reviewed Record (15 Orders)"
         "</text>"
     )
     add(
@@ -633,13 +633,16 @@ def build_fig1_svg() -> tuple[str, int, int]:
         'stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="4,3"/>'
     )
 
+    def prior_peer_record(q_val: int) -> int:
+        return max(17, q_val - 1) if is_prime(q_val) else 17
+
     bar_w = 11.5
     for idx_q, q in enumerate(ALL_15_ORDERS):
         cx = px_b(idx_q)
-        rc_ratio = (q * q) / (q - 1)
+        prior_ratio = (q * q) / prior_peer_record(q)
         prev_ratio = (q * q) / 169.0
 
-        y_rc = py_b(rc_ratio)
+        y_rc = py_b(prior_ratio)
         y_prev = py_b(prev_ratio)
 
         rc_color = "#2563EB" if q % 4 == 1 else "#0D9488"
@@ -660,18 +663,18 @@ def build_fig1_svg() -> tuple[str, int, int]:
             f"{q}</text>"
         )
 
-    for idx_q in [5, 10, 12, 13, 14]:  # q = 13, 27, 31, 37, 41
+    for idx_q in [5, 9, 10, 12, 13, 14]:  # q = 13, 25, 27, 31, 37, 41
         q = ALL_15_ORDERS[idx_q]
         cx = px_b(idx_q)
-        rc_ratio = (q * q) / (q - 1)
+        prior_ratio = (q * q) / prior_peer_record(q)
         prev_ratio = (q * q) / 169.0
-        y_rc = py_b(rc_ratio)
+        y_rc = py_b(prior_ratio)
         y_prev = py_b(prev_ratio)
         rc_color = "#1E3A8A" if q % 4 == 1 else "#115E59"
         add(
             f'<text x="{cx-bar_w/2-1:.2f}" y="{y_rc-5:.2f}" text-anchor="middle" '
-            f'font-family="Helvetica Neue, Arial, sans-serif" font-size="9.8" font-weight="700" fill="{rc_color}">'
-            f"{rc_ratio:.1f}x</text>"
+            f'font-family="Helvetica Neue, Arial, sans-serif" font-size="9.6" font-weight="700" fill="{rc_color}">'
+            f"{prior_ratio:.1f}x</text>"
         )
         if idx_q in (5, 12, 14):
             prev_lbl = "9.95x" if idx_q == 14 else f"{prev_ratio:.1f}x"
@@ -683,22 +686,22 @@ def build_fig1_svg() -> tuple[str, int, int]:
                 f"{prev_lbl}</text>"
             )
 
-    blx, bly, blw, blh = bx0 + 16, by0 + 14, 318, 86
+    blx, bly, blw, blh = bx0 + 12, by0 + 14, 316, 86
     add(
         f'<rect x="{blx}" y="{bly}" width="{blw}" height="{blh}" rx="6" '
         'fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="1.1"/>'
     )
     b_leg = [
-        ("#2563EB", "k / (q - 1) vs Rahim & Cavenagh (q = 1 mod 4)"),
-        ("#0D9488", "k / (q - 1) vs Rahim & Cavenagh (q = 3 mod 4)"),
-        ("#F59E0B", "k / 169 vs prior v1.0.0 max (reaches 9.95x)"),
+        ("#2563EB", "vs prior record: max(17,p-1) or 17 (q=1 mod 4)"),
+        ("#0D9488", "vs prior record: max(17,p-1) or 17 (q=3 mod 4)"),
+        ("#F59E0B", "vs prior v1.0.0 max: k / 169 (reaches 9.95x)"),
     ]
     for i_b, (col, txt) in enumerate(b_leg):
         ry = bly + 21 + i_b * 24
-        add(f'<rect x="{blx+12}" y="{ry-10}" width="13" height="11" rx="2" fill="{col}"/>')
+        add(f'<rect x="{blx+11}" y="{ry-10}" width="12" height="11" rx="2" fill="{col}"/>')
         add(
-            f'<text x="{blx+32}" y="{ry}" '
-            'font-family="Helvetica Neue, Arial, sans-serif" font-size="11" fill="#1F2937">'
+            f'<text x="{blx+29}" y="{ry}" '
+            'font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#1F2937">'
             f"{xml_escape(txt)}</text>"
         )
 
