@@ -609,7 +609,7 @@ def build_fig1_svg() -> tuple[str, int, int]:
     add(
         f'<text x="{(bx0+bx1)/2:.1f}" y="72" text-anchor="middle" '
         'font-family="Helvetica Neue, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1F2937">'
-        "B. Growth vs Prior Peer-Reviewed Record (15 Orders)"
+        "B. Growth vs Best Implied Peer-Reviewed Bound (15 Orders)"
         "</text>"
     )
     add(
@@ -634,7 +634,12 @@ def build_fig1_svg() -> tuple[str, int, int]:
     )
 
     def prior_peer_record(q_val: int) -> int:
-        return max(17, q_val - 1) if is_prime(q_val) else 17
+        if is_prime(q_val):
+            return max(17, q_val - 1)
+        if q_val in (25, 27):
+            # Rahim & Cavenagh (2023) p=23 (n=46, k=22) + Britz et al. (2020) Lemma 22 & Thm 23 borders (b=2, 4)
+            return 22
+        return 17
 
     bar_w = 11.5
     for idx_q, q in enumerate(ALL_15_ORDERS):
@@ -686,24 +691,30 @@ def build_fig1_svg() -> tuple[str, int, int]:
                 f"{prev_lbl}</text>"
             )
 
-    blx, bly, blw, blh = bx0 + 12, by0 + 14, 316, 86
+    blx, bly, blw, blh = bx0 + 12, by0 + 14, 322, 102
     add(
         f'<rect x="{blx}" y="{bly}" width="{blw}" height="{blh}" rx="6" '
         'fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="1.1"/>'
     )
     b_leg = [
-        ("#2563EB", "vs prior record: max(17,p-1) or 17 (q=1 mod 4)"),
-        ("#0D9488", "vs prior record: max(17,p-1) or 17 (q=3 mod 4)"),
+        ("#2563EB", "vs implied peer-rev. bound (q = 1 mod 4)"),
+        ("#0D9488", "vs implied peer-rev. bound (q = 3 mod 4)"),
         ("#F59E0B", "vs prior v1.0.0 max: k / 169 (reaches 9.95x)"),
     ]
     for i_b, (col, txt) in enumerate(b_leg):
-        ry = bly + 21 + i_b * 24
+        ry = bly + 20 + i_b * 22
         add(f'<rect x="{blx+11}" y="{ry-10}" width="12" height="11" rx="2" fill="{col}"/>')
         add(
             f'<text x="{blx+29}" y="{ry}" '
             'font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" fill="#1F2937">'
             f"{xml_escape(txt)}</text>"
         )
+    add(
+        f'<text x="{blx+11}" y="{bly+89}" '
+        'font-family="Helvetica Neue, Arial, sans-serif" font-size="9.4" fill="#475569">'
+        "Implied bound: max(17, p-1) prime; 22 at q=25,27; 17 at q=9"
+        "</text>"
+    )
 
     add(
         f'<text x="{(bx0+bx1)/2:.1f}" y="{by1+48}" text-anchor="middle" '

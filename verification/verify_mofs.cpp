@@ -196,7 +196,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::cout << "PASS n=" << n << " q=" << (n / 2) << " k=" << k
-              << " lines=" << (2 * k * n) << " pairs=" << r.pairs_checked
+              << " lines=" << (k * n) << " pairs=" << r.pairs_checked
               << " each=" << r.target << "\n";
     return 0;
 }

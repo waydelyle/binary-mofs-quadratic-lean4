@@ -1,11 +1,12 @@
 {
   "title": "Infinite Quadratic Families and Uniform Lower Bounds for Binary Mutually Orthogonal Frequency Squares of Order 2 Modulo 4 (Lean 4 Formalization and Verified Witnesses)",
   "upload_type": "software",
-  "description": "Formal Lean 4.36.0 + Mathlib proof and independently verified witness suite establishing F(2q; q, q) >= q^2 for all prime powers q = 1 (mod 4) via base-field quartic reflection (building on the classical Xia-Liu 1991 4-SDS framework), an unconditional elementary zero-PNT bound F(2r; r, r) >= max(r, floor(r^2 / (25 + 10 floor(log2 r)))) for all odd r >= 1, uniform constant floors F(n) >= 841 (n >= 82) and F(n) >= 961 (n >= 90), direct specialization and Lean 4 formalization of strict inclusion maximality for q^2-translation families (Britz et al. 2020 Thm 4; Jedwab-Popatia 2020 Thm 13), deterministic 3-prime reduction for liminf F(n)/n^2 >= 1/16, and 15 verified direct witnesses for q = 3..41 (including 9 new direct world records q = 17..41 up to F(82; 41, 41) >= 1,681; 3,895,752 verified pairs).",
+  "description": "Lean 4.36.0 + Mathlib formalization of the infinite quadratic MOFS family and uniform lower bounds, paired with an independently verified 15-order witness suite. Extending our prior public disclosure (doi:10.5281/zenodo.25771098, which introduced the four-block translation and margin-matching method for finite instances) and building on the classical Xia-Liu (1991) 4-SDS framework, this release proves: (1) F(2q; q, q) >= q^2 for all prime powers q = 1 (mod 4) via base-field quartic reflection (MOFS.exists_mofs_prime_power_mod4_eq1); (2) the unconditional elementary zero-PNT bound F(2r; r, r) >= max(r, floor(r^2 / (25 + 10 floor(log2 r)))) for all odd r >= 1 (MOFS.exists_mofs_near_quadratic_all_two_mod_four, MOFS.exists_mofs_half_n_all_two_mod_four); (3) uniform constant floors F(n) >= 841 (n >= 82) and F(n) >= 961 (n >= 90) (MOFS.exists_mofs_floor_841, MOFS.exists_mofs_floor_961, MOFS.Seed31.seed); (4) strict inclusion maximality for regular q^2-translation families (MOFS.regular_maximal, MOFS.mofs_translation_maximal, MOFS.no_binary_extension, specializing Britz et al. 2020 Thm 4 and Jedwab-Popatia 2020 Thm 13); and (5) the exact deterministic 3-prime padding reduction for Theorem 5.1 (MOFS.mofs_three_primes_quadratic_padding), while the Prime Number Theorem, Matomaki-Maynard-Shao (2017) almost-equal-prime existence, and the analytic liminf F(n)/n^2 >= 1/16 limit argument remain on paper. At the finite witness verification tier, 15 serialized direct witnesses for q = 3..41 (including 9 new direct records q = 17..41 up to F(82; 41, 41) >= 1,681; 3,895,752 verified pairs) are checked by the standalone C++20 verifier.",
   "creators": [
     {
       "name": "Lyle, Wayde",
-      "affiliation": "Independent (Isle of Man)"
+      "affiliation": "Independent (Isle of Man)",
+      "orcid": "0009-0002-3379-4540"
     }
   ],
   "license": "MIT",
