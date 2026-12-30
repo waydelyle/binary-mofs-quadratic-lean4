@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "MOFS.Main",
+  "theorem_names": [
+    "MOFS.exists_mofs_field_mod4_eq1",
+    "MOFS.exists_mofs_prime_power_mod4_eq1",
+    "MOFS.exists_mofs_near_quadratic_all_two_mod_four",
+    "MOFS.exists_mofs_half_n_all_two_mod_four",
+    "MOFS.mofs_three_primes_quadratic_padding",
+    "MOFS.Seed31.seed",
+    "MOFS.exists_mofs_floor_841",
+    "MOFS.exists_mofs_floor_961",
+    "MOFS.no_binary_extension"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

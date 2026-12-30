@@ -1,0 +1,309 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Binary MOFS of Order 2 Modulo 4: Infinite Quadratic Families and Uniform Lower Bounds"
+  description: >-
+    Formal Lean 4.36.0 + Mathlib proofs establishing infinite quadratic
+    families, elementary near-quadratic and universal linear lower bounds,
+    uniform constant floors, and strict inclusion maximality for balanced
+    binary mutually orthogonal frequency squares F(n; n/2, n/2) at singly even
+    orders n = 2 (mod 4). Building on the classical 4-{q^2; q(q-1)/2; q(q-2)}
+    supplementary difference set (4-SDS), quartic-character, and
+    radial-Legendre framework of Xia and Liu (1991, 1996), Leung, Ma, and
+    Schmidt (2005), Xia, Xia, and Seberry (2005), and T. Xia, Zuo, M. Xia, and
+    Seberry (2023), the development introduces the SDS-to-MOFS 2 x 2 block
+    translation reduction, the 4-direction margin-matching condition, and a
+    search-free base-field quartic reflection proof over F_q. Specifically,
+    the Lean library proves: (1) F(2q; q, q) >= q^2 for every finite field
+    and odd prime power q = 1 (mod 4); (2) unconditional zero-PNT bounds
+    F(2r; r, r) >= floor(r^2 / (25 + 10 * floor(log_2 r))) and
+    F(n; n/2, n/2) >= n / 2 for all n = 2 (mod 4), n >= 2; (3) the exact
+    deterministic 3-prime border-padding reduction for liminf F(n)/n^2 >= 1/16
+    (with PNT and Matomaki-Maynard-Shao 2017 remaining on paper); (4) the
+    kernel-verified q = 31 seed F(62; 31, 31) >= 961 and uniform constant
+    floors F(n) >= 841 (n >= 82) and F(n) >= 961 (n >= 90); and (5) strict
+    inclusion maximality of every regular q^2-translation family (direct
+    specialization and formalization of Britz et al. 2020 Thm 4 and Jedwab and
+    Popatia 2020 Thm 13). All theorems are mechanically verified with zero
+    sorry, zero native_decide, and standard Lean axioms only.
+  authors:
+    - "Wayde Lyle"
+  license: "MIT"
+  responsible_maintainers:
+    - "Wayde Lyle"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05B10", "05B20"]
+
+sources:
+  - title: "Infinite Quadratic Families and Uniform Lower Bounds for Binary Mutually Orthogonal Frequency Squares of Order 2 Modulo 4"
+    authors:
+      - "Wayde Lyle"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original manuscript (paper/MANUSCRIPT.md) and first Lean 4 + Mathlib
+      formalization proving the base-field Quartic Reflection Theorem
+      F(2q; q, q) >= q^2 for all prime powers q = 1 (mod 4), unconditional
+      elementary near-quadratic and universal n/2 bounds via binary digit
+      clearing, deterministic 3-prime quadratic padding reduction, uniform
+      constant floors F(n) >= 841 (n >= 82) and F(n) >= 961 (n >= 90), and
+      strict inclusion maximality of q^2-translation families, accompanied by
+      15 independently verified direct witnesses (including 9 new direct world
+      records q = 17..41 up to F(82; 41, 41) >= 1,681).
+  - title: "An infinite class of supplementary difference sets and Williamson matrices"
+    authors:
+      - "Mingyuan Xia"
+      - "Guohua Liu"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 58(2) (1991), 310-317"
+    relationship: "background"
+    note: >-
+      Origin of the classical q = 1 (mod 4) quartic-character 4-{q^2; q(q-1)/2;
+      q(q-2)} supplementary difference set (4-SDS) and radial-Legendre energy
+      framework on which the base-field quartic reflection construction builds.
+  - title: "A new family of supplementary difference sets and Hadamard matrices"
+    authors:
+      - "Mingyuan Xia"
+      - "Guohua Liu"
+    type: "paper"
+    location: "J. Statist. Plann. Inference 51(3) (1996), 283-291"
+    relationship: "background"
+    note: "Classical 4-SDS constructions for prime powers q = 3 (mod 4)."
+  - title: "New Hadamard matrices of order 4p^2 obtained from Jacobi sums of order 16"
+    authors:
+      - "Ka Hin Leung"
+      - "Siu Lun Ma"
+      - "Bernhard Schmidt"
+    type: "paper"
+    location: "J. Combin. Theory Ser. A 113(5) (2006; preprint 2005), 822-838"
+    relationship: "background"
+    note: "Jacobi-sum and 4-SDS constructions for regular Hadamard matrices of order 4p^2."
+  - title: "Constructions of new families for supplementary difference sets"
+    authors:
+      - "Tianbing Xia"
+      - "Guanghui Zuo"
+      - "Mingyuan Xia"
+      - "Jennifer Seberry"
+    type: "paper"
+    location: "Australas. J. Combin. 85(2) (2023), 220-227"
+    relationship: "background"
+    note: "Recent radial-Legendre 4-SDS constructions extending Xia-Liu."
+  - title: "Mutually orthogonal binary frequency squares"
+    authors:
+      - "Thomas Britz"
+      - "Nicholas J. Cavenagh"
+      - "Adam Mammoliti"
+      - "Ian M. Wanless"
+    id: "https://arxiv.org/abs/1912.08972"
+    type: "paper"
+    location: "Electron. J. Combin. 27(3) (2020), #P3.7"
+    relationship: "background"
+    note: >-
+      Establishes F(6) = 17, the general upper bound F(n) <= (n - 1)^2 - 1 for
+      n = 2 (mod 4) (n > 2), Hadamard checkerboard border extension (Theorem 23,
+      Corollary 24), the prior uniform floor F(n) >= 17 (Theorem 25), and
+      odd-relation maximality (Theorem 4).
+  - title: "A new representation of mutually orthogonal frequency squares"
+    authors:
+      - "Jonathan Jedwab"
+      - "Tanya Popatia"
+    id: "https://arxiv.org/abs/2003.03920"
+    type: "paper"
+    location: "J. Combin. Math. Combin. Comput. 116 (2020), 287-301"
+    relationship: "background"
+    note: >-
+      Linear representation of MOFS and odd-relation maximality (Theorem 13),
+      specialized and formalized for regular q^2-translation families in
+      MOFS.no_binary_extension.
+  - title: "Mutually orthogonal frequency rectangles"
+    authors:
+      - "F. Rahim"
+      - "Nicholas J. Cavenagh"
+    id: "https://arxiv.org/abs/2212.10706"
+    type: "paper"
+    location: "Discrete Math. 346(12) (2023), 113606"
+    relationship: "background"
+    note: "Establishes the prior linear prime-order bound F(2p) >= p - 1 for odd primes p."
+  - title: "Vinogradov's theorem with almost equal summands"
+    authors:
+      - "Kaisa Matomaki"
+      - "James Maynard"
+      - "Xuancheng Shao"
+    id: "https://arxiv.org/abs/1610.02017"
+    type: "paper"
+    location: "Proc. London Math. Soc. 115(2) (2017), 323-347"
+    relationship: "background"
+    note: >-
+      Analytic three-prime theorem used on paper (outside Lean) together with
+      the Prime Number Theorem and MOFS.mofs_three_primes_quadratic_padding to
+      deduce liminf_{n = 2 mod 4} F(n)/n^2 >= 1/16.
+  - title: "Binary Mutually Orthogonal Frequency Squares of Order 2 (mod 4) up to k = 169 (v1.0.0)"
+    authors:
+      - "Wayde Lyle"
+    id: "https://doi.org/10.5281/zenodo.25771098"
+    location: "https://github.com/waydelyle/binary-mofs-order-2mod4-169"
+    type: "other"
+    relationship: "other"
+    note: >-
+      Prior public disclosure by the same author introducing the F_q^2
+      translation method, explicit witnesses for q in {5, 7, 9, 11, 13}
+      (up to k = 169), and the floor F(n) >= 169 (n >= 38).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "independent"
+    note: >-
+      PaperLib/Combinatorics/HadamardMatrix/ in google-deepmind/formal-papers
+      contains prior independent Lean 4 formalizations of Paley, Hadamard, and
+      supplementary difference set constructions. The present library is an
+      independent self-contained formalization of binary MOFS bounds over
+      Mathlib v4.36.0.
+
+status:
+  scope: >-
+    Formally proves in Lean 4.36.0 + Mathlib: (1) F(2q; q, q) >= q^2 for all
+    finite fields and odd prime powers q = 1 (mod 4)
+    (MOFS.exists_mofs_field_mod4_eq1, MOFS.exists_mofs_prime_power_mod4_eq1);
+    (2) unconditional zero-PNT elementary near-quadratic and universal linear
+    bounds F(2r; r, r) >= floor(r^2 / (25 + 10 * floor(log_2 r))) and
+    F(n; n/2, n/2) >= n / 2 for all n = 2 (mod 4), n >= 2
+    (MOFS.exists_mofs_near_quadratic_all_two_mod_four,
+    MOFS.exists_mofs_half_n_all_two_mod_four); (3) the deterministic 3-prime
+    border-padding reduction (MOFS.mofs_three_primes_quadratic_padding);
+    (4) the kernel-verified ZMod 31 seed F(62; 31, 31) >= 961 (MOFS.Seed31.seed)
+    and uniform constant floors F(n) >= 841 (n >= 82) and F(n) >= 961 (n >= 90)
+    (MOFS.exists_mofs_floor_841, MOFS.exists_mofs_floor_961); and (5) strict
+    inclusion maximality of regular q^2-translation families
+    (MOFS.no_binary_extension). The analytic Prime Number Theorem and
+    Matomaki-Maynard-Shao (2017) steps completing liminf F(n)/n^2 >= 1/16
+    remain on paper in paper/MANUSCRIPT.md. The 15 explicit direct witness
+    suites (q = 3..41, 3,895,752 pairs) are independently verified in C++20.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["LLM coding and reasoning agents (Claude and Gemini families)"]
+      framework: "T3 Code / local agent orchestration"
+      tool_setup: >-
+        AI-assisted mathematical exploration (radial-Legendre 4-SDS and
+        margin-matching search, base-field quartic reflection proof
+        development, binary digit-clearing border decompositions, and Frobenius
+        window searches), Lean 4.36.0 proof engineering, and C++20/Python
+        verification scripting, all under human direction and audit.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation (Apple Silicon)"
+      prompting_notes: >-
+        Iterative algebraic reduction, pure-integer Radon-sum reformulation,
+        and Lean 4.36.0 kernel-checked formalization without native_decide or
+        custom axioms.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Human problem selection, literature and priority reconciliation against
+        Xia-Liu (1991, 1996), Britz et al. (2020), Jedwab-Popatia (2020),
+        Rahim-Cavenagh (2023), and Bodkin-Wanless (2024), statement and axiom
+        auditing, and final publication review.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation (Apple Silicon)"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Human-directed, AI-assisted mathematical discovery and formalization by
+    Wayde Lyle. Every formal theorem is mechanically checked by Lean 4.36.0
+    (with zero sorry, zero native_decide, and standard axioms only) and
+    independently replayed via lake comparator (con-ron and nanoda_bin) and
+    leanchecker -v across all 6 proof modules.
+
+fidelity:
+  divergences: >-
+    Theorem 5.1 (liminf_{n = 2 mod 4} F(n)/n^2 >= 1/16) is split cleanly at the
+    analytic boundary: MOFS.mofs_three_primes_quadratic_padding formally proves
+    the exact deterministic 3-prime border-padding reduction in Lean 4, while
+    the Prime Number Theorem and Matomaki-Maynard-Shao (2017) theorem on sums
+    of three almost-equal primes remain on paper in paper/MANUSCRIPT.md. For
+    Theorem 6.1(1) (F(n) >= 841 for n >= 82), Lean's MOFS.pad_841 reuses the
+    shared [1936, 2896] Paley window via Pad.lower rather than duplicating a
+    separate [1872, 2728] window; the proved theorem statement
+    MOFS.exists_mofs_floor_841 is identical. All other flagship theorems
+    (Theorems 3.1, 4.3, 6.1(1)-(2), 7.1, and the q = 31 seed) are formalized
+    unconditionally in Lean 4.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Wayde Lyle"
+  notes: >-
+    Self-assessed before Palomar submission. Verified locally on Lean 4.36.0 +
+    Mathlib v4.36.0 via lake --wfail build, lake build Challenge,
+    lake comparator with independent kernels (con-ron and nanoda_bin),
+    leanchecker -v on all 6 proof modules, #print axioms on all 9 compared
+    declarations and 320 audited declarations in lean/Audit.lean, standalone
+    C++20 exact witness verification (15 suites, 3,895,752 pairs, 6/6 negative
+    controls), and PalomarSubmission contract, metadata, and source
+    requirement checks. No external peer review has been conducted.
+
+alignment:
+  namespace: "MOFS"
+  statements:
+    - source: "Theorem 3.1 (Quartic Reflection Theorem, arbitrary finite field |F| = 1 mod 4)"
+      lean: "MOFS.exists_mofs_field_mod4_eq1"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Proves ExistsBinaryMOFS (2 * Fintype.card F) (Fintype.card F ^ 2) for any finite field F with card F % 4 = 1."
+    - source: "Theorem 3.1 (Quartic Reflection Theorem, prime powers q = p^r = 1 mod 4)"
+      lean: "MOFS.exists_mofs_prime_power_mod4_eq1"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Proves F(2 * p^r; p^r, p^r) >= (p^r)^2 for every prime p and r >= 1 with p^r = 1 (mod 4)."
+    - source: "Theorem 4.3 (Unconditional elementary zero-PNT near-quadratic bound)"
+      lean: "MOFS.exists_mofs_near_quadratic_all_two_mod_four"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Proves F(2r; r, r) >= floor(r^2 / (25 + 10 * floor(log_2 r))) for every odd r."
+    - source: "Theorem 4.3 (Universal linear lower bound F(n) >= n / 2)"
+      lean: "MOFS.exists_mofs_half_n_all_two_mod_four"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Proves F(n; n/2, n/2) >= n / 2 for every n = 2 (mod 4) with n >= 2."
+    - source: "Theorem 5.1 (Deterministic 3-prime quadratic padding reduction)"
+      lean: "MOFS.mofs_three_primes_quadratic_padding"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Proves the exact arithmetic 3-prime border-padding reduction; PNT and Matomaki-Maynard-Shao (2017) remain on paper."
+    - source: "Kernel-verified q = 31 seed (F(62; 31, 31) >= 961)"
+      lean: "MOFS.Seed31.seed"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Proves ExistsBinaryMOFS 62 961 from the explicit ZMod 31 translation certificate."
+    - source: "Theorem 6.1(1) (Uniform constant floor F(n) >= 841 for n >= 82)"
+      lean: "MOFS.exists_mofs_floor_841"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Proves ExistsBinaryMOFS n 841 for every n = 2 (mod 4) with n >= 82."
+    - source: "Theorem 6.1(2) (Uniform constant floor F(n) >= 961 for n >= 90)"
+      lean: "MOFS.exists_mofs_floor_961"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Proves ExistsBinaryMOFS n 961 for every n = 2 (mod 4) with n >= 90."
+    - source: "Theorem 7.1 (Strict inclusion maximality of regular q^2-translation families)"
+      lean: "MOFS.no_binary_extension"
+      module: "MOFS.Main"
+      status: "proved"
+      note: "Direct specialization and Lean 4 formalization of Britz et al. (2020, Thm 4) and Jedwab and Popatia (2020, Thm 13)."
+
+acknowledgements: >-
+  Mathlib4 (v4.36.0), Lean 4 (v4.36.0), and the foundational literature on
+  supplementary difference sets, Hadamard matrices, and mutually orthogonal
+  frequency squares by Xia, Liu, Leung, Ma, Schmidt, Seberry, Britz, Cavenagh,
+  Mammoliti, Wanless, Jedwab, Popatia, Rahim, and Bodkin.
